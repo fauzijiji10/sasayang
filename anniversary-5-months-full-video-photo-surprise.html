@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Five Months, A Million Memories ♡</title>
+
+<!-- GOOGLE FONTS -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================
+   1. WARNA DAN PENGATURAN DASAR WEBSITE
+========================================= */
+
+:root {
+    --pink: #ff45c5;
+    --hot-pink: #ed00a7;
+    --dark-pink: #69004f;
+    --purple: #36002f;
+    --cream: #fff0fb;
+    --white: #fff8ff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+
+    background:
+        radial-gradient(ellipse at 80% 30%, #fa16bd 0, transparent 40%),
+        linear-gradient(115deg, #210020, #630052 50%, #ed00a7);
+}
+
+button, input {
+    font: inherit;
+}
+
+/* =========================================
+   2. ANIMASI PERPINDAHAN HALAMAN
+========================================= */
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 30px 16px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.screen.active {
+    display: flex;
+    animation: fadeIn 0.7s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(1.025);
+        filter: blur(5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+    }
+}
+
+/* =========================================
+   3. DESAIN PANEL UTAMA
+========================================= */
+
+.panel {
+    width: min(100%, 680px);
+    margin: 0 auto;
+    padding: clamp(22px, 5vw, 48px);
+    border: 1px solid #ffb9ed66;
+    border-radius: 28px;
+    text-align: center;
+
+    background: #31002dbb;
+
+    box-shadow: 0 20px 80px #16001488;
+    backdrop-filter: blur(10px);
+}
+
+.eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #ffb9e9;
+    font-weight: 700;
+}
+
+.hero {
+    font: clamp(3rem, 9vw, 6rem)/1 'Great Vibes', cursive;
+    margin: 18px 0;
+    color: #ffe3fa;
+
+    text-shadow: 0 3px 24px #ff62d5aa;
+}
+
+.sub {
+    line-height: 1.8;
+    color: #ffd9f4;
+    max-width: 600px;
+    margin: 12px auto 22px;
+}
+
+.footer {
+    margin-top: 28px;
+    color: #f7a9df;
+    font-size: 0.8rem;
+}
+
+/* =========================================
+   4. TOMBOL WEBSITE
+========================================= */
+
+.btn {
+    border: 1px solid #ffd1f4;
+    border-radius: 999px;
+    padding: 13px 24px;
+
+    background: linear-gradient(120deg, #ff5bc9, #bd16a5);
+
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px #ff2fc755;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 35px #ff2fc799;
+}
+
+.btn-outline {
+    background: transparent;
+}
+
+/* =========================================
+   5. PASSWORD PEMBUKA WEBSITE
+========================================= */
+
+.field {
+    width: min(100%, 310px);
+    padding: 14px 18px;
+
+    border: 1px solid #ffb8e8;
+    border-radius: 14px;
+
+    background: #fff7fd;
+    color: #4a0640;
+
+    text-align: center;
+    margin: 16px 0;
+    outline: none;
+}
+
+.tiny {
+    font-size: 0.8rem;
+    color: #ffc9ec;
+}
+
+/* =========================================
+   6. ANIMASI LOVE
+========================================= */
+
+.heart {
+    font-size: 4rem;
+    animation: heartbeat 1.3s infinite;
+    filter: drop-shadow(0 0 15px #ff6bd8);
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.18);
+    }
+}
+
+.falling {
+    position: fixed;
+    top: -50px;
+    z-index: 100;
+    pointer-events: none;
+    color: #ffb6e9;
+    text-shadow: 0 0 12px #ff38bd;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(420deg);
+        opacity: 0.05;
+    }
+}
+
+/* =========================================
+   7. HALAMAN AMPLOP DIGITAL
+========================================= */
+
+.envelope {
+    width: 190px;
+    height: 125px;
+    margin: 35px auto;
+    position: relative;
+    cursor: pointer;
+    background: #f9b5e7;
+    border-radius: 5px;
+    box-shadow: 0 14px 40px #16001499;
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #ffd5f2;
+    clip-path: polygon(0 0, 50% 58%, 100% 0);
+    transform-origin: top;
+    transition: transform 0.8s;
+    z-index: 2;
+}
+
+.envelope::after {
+    content: '♡';
+    position: absolute;
+    inset: 34px 0 0;
+    font-size: 48px;
+    color: #c90091;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+/* =========================================
+   8. MENU SURPRISE
+========================================= */
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 30px auto;
+    max-width: 620px;
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ffb7e566;
+    border-radius: 16px;
+    background: #fff1fb;
+    color: #5b124e;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px #17001566;
+}
+
+.menu-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 14px 35px #ff44c866;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #ffb7e8, #920079);
+}
+
+.menu-card .name {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    margin-top: 12px;
+    color: #8f0876;
+}
+
+.menu-card small {
+    color: #a04b8d;
+    margin: 4px 0 8px;
+}
+
+/* =========================================
+   9. LOVE LETTER
+========================================= */
+
+.love-panel {
+    width: min(100%, 1100px);
+}
+
+.letter-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+    gap: 28px;
+    align-items: center;
+    margin: 30px auto;
+    max-width: 950px;
+    position: relative;
+    text-align: left;
+}
+
+.letter-side {
+    position: relative;
+    min-width: 0;
+}
+
+.letter-name {
+    font: clamp(2.2rem, 5vw, 4rem) 'Great Vibes', cursive;
+    color: #ffe4fa;
+    text-align: center;
+    margin: 0 0 14px;
+    text-shadow: 0 3px 18px #ff62d5aa;
+}
+
+.rose {
+    position: absolute;
+    z-index: 3;
+    font-size: clamp(2.2rem, 5vw, 4.2rem);
+    filter: drop-shadow(0 5px 8px #26001888);
+    pointer-events: none;
+}
+
+.rose-one {
+    left: -18px;
+    top: 22%;
+    transform: rotate(-22deg);
+}
+
+.rose-two {
+    right: -12px;
+    bottom: 8%;
+    transform: rotate(18deg);
+}
+
+.rose-three {
+    right: 4%;
+    top: -18px;
+    transform: rotate(15deg);
+}
+
+.letter {
+    width: 100%;
+    padding: clamp(22px, 3vw, 34px);
+    background: linear-gradient(145deg, #fffafc, #ffeaf6);
+    color: #6b245a;
+    border-radius: 4px;
+    border: 1px solid #f5c5df;
+    text-align: left;
+    line-height: 1.85;
+    white-space: pre-line;
+    box-shadow: 0 14px 38px #16001488;
+    position: relative;
+    transform: rotate(-2deg);
+}
+
+.letter::before {
+    content: '♡';
+    position: absolute;
+    right: 15px;
+    top: 8px;
+    color: #f08acb;
+    font-size: 1.7rem;
+}
+
+.photo-frame {
+    width: min(100%, 360px);
+    justify-self: center;
+    padding: 12px 12px 34px;
+    background: linear-gradient(135deg, #fff4c9, #c99a3b 35%, #fff0b2 58%, #a97522);
+    color: #8d4b7a;
+    border: 3px solid #f7d77c;
+    box-shadow: 0 15px 38px #160014aa, inset 0 0 0 3px #fff0b2;
+    transform: rotate(3deg);
+    position: relative;
+}
+
+.photo-frame::before {
+    content: '✦';
+    position: absolute;
+    top: 7px;
+    right: 10px;
+    color: #9b681d;
+    font-size: 1.1rem;
+    z-index: 2;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    background: #ffb5e4;
+}
+
+.photo-frame span {
+    display: block;
+    margin-top: 10px;
+    font: 1.7rem 'Great Vibes', cursive;
+}
+
+/* =========================================
+   10. GALERI FOTO KENANGAN
+========================================= */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin: 25px auto;
+    max-width: 620px;
+}
+
+.memory-card {
+    padding: 10px 10px 25px;
+    background: white;
+    box-shadow: 0 8px 25px #17001588;
+    color: #8d4b7a;
+}
+
+.memory-card img {
+    width: 100%;
+    max-height: 480px;
+    min-height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.memory-card p {
+    font: 1.6rem 'Great Vibes', cursive;
+    margin: 10px 0 0;
+}
+
+.memory-card:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.memory-card:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+/* =========================================
+   11. TOMBOL KEMBALI
+========================================= */
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.back {
+    border: 0;
+    border-radius: 999px;
+    padding: 9px 16px;
+    background: #64ec8c;
+    color: #153d22;
+    font-size: 0.75rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+/* =========================================
+   12. POPUP SURPRISE
+========================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 18px;
+    background: #160014dc;
+    backdrop-filter: blur(9px);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.35s;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-box {
+    width: min(100%, 520px);
+    padding: 28px;
+    border: 1px solid #ffb8eb;
+    border-radius: 24px;
+    background: radial-gradient(circle at top, #b90093, #390033 75%);
+    text-align: center;
+    box-shadow: 0 0 60px #ff2bc777;
+    animation: popup 0.7s cubic-bezier(.2,.9,.2,1.2);
+}
+
+@keyframes popup {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.modal-box h2 {
+    font: 3rem 'Great Vibes', cursive;
+    margin: 12px 0;
+}
+
+.modal-box p {
+    color: #ffdcf4;
+    line-height: 1.8;
+}
+
+.modal-img {
+    width: min(100%, 280px);
+    height: 190px;
+    object-fit: cover;
+    border: 7px solid white;
+    box-shadow: 0 8px 25px #16001488;
+}
+
+.hide {
+    display: none !important;
+}
+
+/* =========================================
+   13. MUSIK
+========================================= */
+
+.music-player {
+    width: 100%;
+    margin: 18px 0;
+}
+
+@media(max-width:620px) {
+
+    .screen {
+        padding: 20px 12px 45px;
+    }
+
+    .menu-grid,
+    .photo-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .menu-card {
+        padding: 7px;
+    }
+
+    .menu-card img {
+        height: 160px;
+    }
+
+    .menu-card .name {
+        font-size: 1.55rem;
+    }
+
+    .menu-card small {
+        font-size: 0.7rem;
+    }
+
+    .memory-card {
+        padding: 7px 7px 18px;
+    }
+
+    .memory-card img {
+        min-height: 150px;
+        max-height: 260px;
+    }
+
+    .memory-card p {
+        font-size: 1.25rem;
+    }
+
+    .letter-wrap {
+        grid-template-columns: minmax(0, 1.1fr) minmax(125px, 0.9fr);
+        gap: 12px;
+    }
+
+    .letter {
+        padding: 16px 13px;
+        font-size: 0.78rem;
+        line-height: 1.65;
+    }
+
+    .photo-frame {
+        width: 100%;
+        padding: 7px 7px 22px;
+    }
+
+    .photo-frame img {
+        height: 190px;
+    }
+
+    .photo-frame span {
+        font-size: 1.15rem;
+    }
+
+    .rose-one {
+        left: -10px;
+    }
+
+    .rose-two {
+        right: -8px;
+    }
+
+}
+
+@media(max-width:380px) {
+
+    .menu-grid,
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .letter-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .photo-frame {
+        width: min(100%, 260px);
+    }
+
+}
+
+/* =====================================
+   VIDEO SURPRISE + GALERI FOTO
+===================================== */
+
+.video-modal-box {
+    width: min(100%, 1000px);
+    max-width: 1000px;
+    padding: 25px;
+    background: linear-gradient(110deg, #39002f, #a90085, #ff19bd);
+    position: relative;
+    overflow: hidden;
+}
+
+.video-back {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+}
+
+.video-layout {
+    display: grid;
+    grid-template-columns: 1.4fr 0.9fr;
+    gap: 18px;
+    align-items: center;
+}
+
+.video-main {
+    width: 100%;
+}
+
+.video-main video {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: black;
+    border: 4px solid #f8c8e8;
+    border-radius: 12px;
+}
+
+.video-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: center;
+}
+
+.video-photo {
+    background: linear-gradient(135deg, #fff2c8, #c99a3b, #fff0b2);
+    padding: 7px;
+    border: 2px solid #ffe4a1;
+    box-shadow: 0 5px 15px #18001488;
+}
+
+.video-photo:nth-child(2) {
+    transform: rotate(3deg);
+}
+
+.video-photo:nth-child(3) {
+    transform: rotate(-3deg);
+}
+
+.video-photo img {
+    display: block;
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+}
+
+.music-decoration {
+    margin-top: 20px;
+    text-align: center;
+    font-size: clamp(2rem, 6vw, 4rem);
+    color: #a8f4ff;
+    text-shadow: 0 0 12px #00d9ff, 0 0 25px #00d9ff;
+    animation: musicFloat 2s ease-in-out infinite alternate;
+}
+
+@keyframes musicFloat {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-8px);
+    }
+}
+
+.video-caption {
+    color: #ffe3f7;
+    text-align: center;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+@media(max-width:620px) {
+    .video-modal-box {
+        padding: 14px;
+    }
+
+    .video-layout {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 9px;
+    }
+
+    .video-gallery {
+        gap: 7px;
+    }
+
+    .video-photo {
+        padding: 4px;
+    }
+
+    .video-photo img {
+        height: 85px;
+    }
+}
+
+@media(max-width:380px) {
+    .video-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .video-photo img {
+        height: 110px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =========================================
+     HALAMAN 1: OPENING / PASSWORD
+========================================= -->
+
+<section class="screen active" id="s0">
+
+    <div class="panel">
+
+        <div class="eyebrow">
+            A LITTLE SURPRISE FOR YOU
+        </div>
+
+        <div class="heart">♡</div>
+
+        <h1 class="hero">
+            Annisa Wahyu Nur Nasywa
+        </h1>
+
+        <p class="sub">
+            Sengaja aku bikin ini buat kamu nih yaa sasa♡
+
+            <br><br>
+
+            Masukkan kode rahasia kita untuk membukanya parah si kalo gatau
+        </p>
+
+        <input
+            class="field"
+            id="pass"
+            type="password"
+            placeholder="Masukkan kode rahasia"
+        >
+
+        <br>
+
+        <button class="btn" onclick="unlock()">
+            Buka ♡
+        </button>
+
+        <p class="tiny" id="err"></p>
+
+        <div class="footer">
+            Made with love zizi
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     HALAMAN 2: AMPLOP DIGITAL
+========================================= -->
+
+<section class="screen" id="s1">
+
+    <div class="panel">
+
+        <div class="eyebrow">
+            Surat Kecil Untuk sasa ♡
+        </div>
+
+        <h2 class="hero">
+            Please, Open Me
+        </h2>
+
+        <p class="sub">
+            Ada pesan kecil dari aku
+
+            <br>
+
+            Klik amplopnya, Sasayang
+        </p>
+
+        <div
+            class="envelope"
+            id="env"
+            onclick="openEnvelope()">
+        </div>
+
+        <button class="btn" onclick="openEnvelope()">
+            Open The Letter ♡
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     HALAMAN 3: MENU SURPRISE
+========================================= -->
+
+<section class="screen" id="s2">
+
+    <div class="panel">
+
+        <div class="eyebrow">
+            MEMORY OF US
+        </div>
+
+        <h2 class="hero">
+            Choose The Surprise
+        </h2>
+
+        <p class="sub">
+            Pilih satu kejutan.
+
+            <br>
+
+            Setiap menu punya cerita kecil tentang kita.
+        </p>
+
+        <div class="menu-grid">
+
+            <!-- MENU 1: LOVE LETTER -->
+
+            <button class="menu-card" onclick="go(3)">
+
+                <img
+                    src="assets/kenangan-1.jpeg"
+                    alt="Foto Love Letter"
+                >
+
+                <span class="name">
+                    Love Letter
+                </span>
+
+                <small>
+                    Words From My Heart
+                </small>
+
+            </button>
+
+
+            <!-- MENU 2: OUR MEMORIES -->
+
+            <button class="menu-card" onclick="go(4)">
+
+                <img
+                    src="assets/kenangan-9.jpeg"
+                    alt="Foto Our Memories"
+                >
+
+                <span class="name">
+                    Our Memories
+                </span>
+
+                <small>
+                    Our Little Moments
+                </small>
+
+            </button>
+
+
+            <!-- MENU 3: OUR WISH -->
+
+            <button class="menu-card" onclick="openSurprise(
+                'A Little Wish',
+                'Semoga cerita kita masih panjang. Aku ingin terus tumbuh bareng kamu.',
+                'assets/foto-cover-wish.jpg'
+            )">
+
+                <img
+                    src="assets/j.jpeg"
+                    alt="Foto Our Wish"
+                >
+
+                <span class="name">
+                    Our Wish
+                </span>
+
+                <small>
+                    For All Tomorrows
+                </small>
+
+            </button>
+
+
+            <!-- MENU 4: SURPRISE -->
+
+            <button class="menu-card" onclick="openVideoSurprise()">
+
+                <img
+                    src="assets/m.jpeg"
+                    alt="Foto Surprise"
+                >
+
+                <span class="name">
+                    Surprise
+                </span>
+
+                <small>
+                    Just For You
+                </small>
+
+            </button>
+
+        </div>
+
+        <div class="footer">
+            Choose With Love ♡
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     HALAMAN 4: LOVE LETTER
+========================================= -->
+
+<section class="screen" id="s3">
+
+    <div class="panel">
+
+        <div class="topline">
+
+            <button class="back" onclick="go(2)">
+                ← BACK
+            </button>
+
+            <span class="eyebrow">
+                A LETTER FOR YOU
+            </span>
+
+            <span></span>
+
+        </div>
+
+        <h2 class="hero">
+            From Zizi
+        </h2>
+
+        <div class="letter-wrap">
+
+            <div class="letter-side">
+
+                <h3 class="letter-name">Untuk Sasa ♡</h3>
+
+                <span class="rose rose-one">🌹</span>
+                <span class="rose rose-two">🌹</span>
+
+                <div class="letter">
+
+                     Pesan untuk Sayang Aku Sasa ♡
+
+                    <br><br>
+
+                    Makasih sudah hadir dan jadi salah satu bagian paling berwarna dalam hari-hariku
+                    Terima kasih untuk setiap cerita, tawa, perhatian, dan hal-hal sederhana yang mungkin terlihat kecil, tapi berarti buat aku
+                    Aku tahu hubungan bukan tentang selalu sempurna, tapi tentang saling memahami, saling mendukung, dan saling memilih satu sama lain
+                    Aku ingin terus belajar memahami kamu, menjaga komunikasi, dan bertumbuh bareng kamu
+                    Semoga setelah semua ini, masih ada banyak hari berikutnya yang bisa kita rayakan
+                    Aku ingin terus memilih kamu, hari ini dan hari-hari berikutnya
+
+                    I Love You, Sayang.
+
+                    Terima kasih sudah jadi sasa yg aku sayang. ♡
+
+                    <br><br>
+
+                    — Dari zizi yg sayang sasa.
+
+                </div>
+
+            </div>
+
+            <div class="photo-frame">
+
+                <span class="rose rose-three">🌹</span>
+
+                <img
+                    src="assets/x.jpeg"
+                    alt="Foto Sayang"
+                >
+
+                <span>
+                    My Favorite Person ♡
+                </span>
+
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="go(2)">
+            Back To Surprise
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     HALAMAN 5: OUR MEMORIES
+========================================= -->
+
+<section class="screen" id="s4">
+
+    <div class="panel">
+
+        <div class="topline">
+
+            <button class="back" onclick="go(2)">
+                ← BACK
+            </button>
+
+            <span class="eyebrow">
+                LITTLE MOMENTS, BIG MEMORIES
+            </span>
+
+            <span></span>
+
+        </div>
+
+        <h2 class="hero">
+            Our Memories
+        </h2>
+
+        <p class="sub">
+            Setiap foto punya cerita.
+
+            <br>
+
+            Ini perjalanan kecil kita selama empat bulan Kita jarang foto jadi aku insert foto yg ada aja hehe
+        </p>
+
+        <div class="photo-grid">
+
+            <div class="memory-card">
+
+                <img
+                    src="assets/kenangan-7.jpeg"
+                    alt="Kenangan pertama"
+                >
+
+                <p>
+                    first time seeing you ♡
+                </p>
+
+            </div>
+
+            <div class="memory-card">
+
+                <img
+                    src="assets/kenangan-2.jpeg"
+                    alt="Kenangan kedua"
+                >
+
+                <p>
+                    My Favorite Moment
+                </p>
+
+            </div>
+
+            <div class="memory-card">
+
+                <img
+                    src="assets/kenangan-4.jpeg"
+                    alt="Kenangan ketiga"
+                >
+
+                <p>
+                    Happiness With You
+                </p>
+
+            </div>
+
+            <div class="memory-card">
+
+                <img
+                    src="assets/l.jpeg"
+                    alt="Kenangan keempat"
+                >
+
+                <p>
+                    Another Beautiful Day
+                </p>
+
+            </div>
+
+            <div class="memory-card">
+
+                <img
+                    src="assets/m.jpeg"
+                    alt="Kenangan kelima"
+                >
+
+                <p>
+                    Your birthday ♡
+                </p>
+
+            </div>
+
+        </div>
+
+        <button class="btn" onclick="go(2)">
+            Back To Surprise
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     HALAMAN 6: OUR WISH
+========================================= -->
+
+<section class="screen" id="s5">
+
+    <div class="panel">
+
+        <div class="eyebrow">
+            ONE WISH FOR US
+        </div>
+
+        <div class="heart">
+            💗
+        </div>
+
+        <h2 class="hero">
+            To More Tomorrows
+        </h2>
+
+        <p class="sub">
+
+            Semoga kita terus punya waktu untuk tertawa bersama, saling mendukung, saling jujur, dan menciptakan cerita-cerita baru.
+
+            <br><br>
+
+            Semoga hubungan ini selalu punya ruang untuk tumbuh dan saling memahami.
+
+        </p>
+
+        <p class="script" style="font:2.3rem 'Great Vibes';color:#ffd9f4">
+
+            I Choose You, Today And Every Day.
+
+        </p>
+
+        <div class="eyebrow">
+            OUR SPECIAL SONG ♫
+        </div>
+
+        <p class="tiny">
+            A song that reminds me of you ♡
+            <br>
+            Lagu akan menemani setiap halaman kita.
+        </p>
+
+        <button class="btn" onclick="go(2)">
+            See The Surprise Again
+        </button>
+
+        <div class="footer">
+
+            <br>
+
+            18 December 2026 ♡
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     POPUP SURPRISE
+========================================= -->
+
+<div class="modal" id="surpriseModal">
+
+    <div class="modal-box">
+
+        <div class="heart">
+            ♡
+        </div>
+
+        <h2 id="modalTitle">
+            Happy With You
+        </h2>
+
+        <img
+            class="modal-img"
+            id="modalImg"
+            src="assets/m.jpeg"
+        >
+
+        <p id="modalText"></p>
+
+        <button class="btn" onclick="closeModal()">
+            Close With Love ♡
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================
+     VIDEO SURPRISE + FOTO SAYANG
+===================================== -->
+
+<div class="modal" id="videoSurpriseModal">
+
+    <div class="modal-box video-modal-box">
+
+        <div class="video-back">
+            <button
+                class="back"
+                onclick="closeVideoSurprise()"
+            >
+                BACK ◂
+            </button>
+        </div>
+
+        <h2 class="hero">
+            A Special Moment ♡
+        </h2>
+
+        <div class="video-layout">
+
+            <div class="video-main">
+
+                <video
+                    id="surpriseVideo"
+                    controls
+                    playsinline
+                    preload="metadata"
+                >
+
+                    <source
+                        src="assets/p.mp4"
+                        type="video/mp4"
+                    >
+
+                    Browser kamu tidak mendukung video.
+
+                </video>
+
+            </div>
+
+            <div class="video-gallery">
+
+                <div class="video-photo">
+                    <img
+                        src="assets/q.jpeg"
+                        alt="Foto Sayang 1"
+                    >
+                </div>
+
+                <div class="video-photo">
+                    <img
+                        src="assets/w.jpeg"
+                        alt="Foto Sayang 2"
+                    >
+                </div>
+
+                <div class="video-photo">
+                    <img
+                        src="assets/e.jpeg"
+                        alt="Foto Sayang 3"
+                    >
+                </div>
+
+                <div class="video-photo">
+                    <img
+                        src="assets/kenangan-2.jpeg"
+                        alt="Foto Sayang 4"
+                    >
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="music-decoration">
+            ♫ ♪ ♬ ♩ ♫
+        </div>
+
+        <p class="video-caption">
+            Every moment with you is special.
+            I Love You, Sayang ♡
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================
+     BACKGROUND MUSIC GLOBAL
+     FILE MUSIK: assets/o.mp3
+========================================= -->
+
+<audio
+    id="backgroundMusic"
+    loop
+    preload="auto"
+>
+    <source src="assets/o.mp3" type="audio/mpeg">
+    Browser kamu tidak mendukung audio.
+</audio>
+
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+/* PASSWORD WEBSITE */
+
+const SECRET_CODE = '06032000';
+
+
+/* PINDAH HALAMAN */
+
+function go(number) {
+
+    document.querySelectorAll('.screen').forEach(page => {
+        page.classList.remove('active');
+    });
+
+    document.getElementById('s' + number).classList.add('active');
+
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
+
+}
+
+
+/* CEK PASSWORD + MULAIKAN MUSIK */
+
+function unlock() {
+
+    const password = document.getElementById('pass').value
+        .trim()
+        .toLowerCase();
+
+    if (password === SECRET_CODE) {
+
+        document.getElementById('err').textContent = '';
+
+        go(1);
+
+        // Musik otomatis mulai setelah password benar.
+        const backgroundMusic = document.getElementById('backgroundMusic');
+
+        backgroundMusic.volume = 0.45;
+
+        backgroundMusic.play().catch(function(error) {
+            console.log('Audio belum bisa diputar:', error);
+        });
+
+    } else {
+
+        document.getElementById('err').textContent =
+            'Hmm, coba kode rahasia kita lagi ya ♡';
+
+    }
+
+}
+
+
+/* ENTER UNTUK MEMBUKA PASSWORD */
+
+document.getElementById('pass').addEventListener('keydown', function(event) {
+
+    if (event.key === 'Enter') {
+        unlock();
+    }
+
+});
+
+
+/* ANIMASI AMPLOP */
+
+function openEnvelope() {
+
+    const envelope = document.getElementById('env');
+
+    envelope.classList.add('open');
+
+    setTimeout(function() {
+
+        go(2);
+
+        envelope.classList.remove('open');
+
+    }, 800);
+
+}
+
+
+/* POPUP SURPRISE */
+
+function openSurprise(title, description, imagePath) {
+
+    document.getElementById('modalTitle').textContent = title;
+
+    document.getElementById('modalText').textContent = description;
+
+    document.getElementById('modalImg').src = imagePath;
+
+    document.getElementById('surpriseModal').classList.add('show');
+
+}
+
+
+function closeModal() {
+
+    document.getElementById('surpriseModal').classList.remove('show');
+
+}
+
+
+/* KLIK AREA LUAR UNTUK MENUTUP POPUP */
+
+document.getElementById('surpriseModal').addEventListener('click', function(event) {
+
+    if (event.target === this) {
+        closeModal();
+    }
+
+});
+
+
+/* LOVE JATUH TERUS-MENERUS */
+
+function makeHeart() {
+
+    const heart = document.createElement('span');
+
+    heart.className = 'falling';
+
+    const symbols = ['♡', '♥', '❤', '💕', '❥'];
+
+    heart.textContent = symbols[
+        Math.floor(Math.random() * symbols.length)
+    ];
+
+    heart.style.left = Math.random() * 100 + 'vw';
+
+    heart.style.fontSize = (14 + Math.random() * 27) + 'px';
+
+    heart.style.opacity = 0.45 + Math.random() * 0.55;
+
+    heart.style.setProperty(
+        '--drift',
+        (Math.random() * 160 - 80) + 'px'
+    );
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+        heart.remove();
+    }, 11000);
+
+}
+
+
+/* LOVE AWAL SAAT WEBSITE DIBUKA */
+
+for (let i = 0; i < 20; i++) {
+
+    setTimeout(makeHeart, i * 180);
+
+}
+
+
+/* LOVE TIDAK BERHENTI */
+
+setInterval(makeHeart, 300);
+
+
+/* VIDEO SURPRISE */
+
+function openVideoSurprise() {
+
+    const modal = document.getElementById('videoSurpriseModal');
+    const video = document.getElementById('surpriseVideo');
+
+    modal.classList.add('show');
+
+    video.currentTime = 0;
+
+    video.play().catch(function() {
+        // Jika autoplay video ditolak browser, tekan tombol play video.
+    });
+
+}
+
+
+function closeVideoSurprise() {
+
+    const modal = document.getElementById('videoSurpriseModal');
+    const video = document.getElementById('surpriseVideo');
+
+    video.pause();
+    video.currentTime = 0;
+
+    modal.classList.remove('show');
+
+}
+
+
+/* KLIK AREA GELAP UNTUK MENUTUP VIDEO */
+
+document.getElementById('videoSurpriseModal').addEventListener('click', function(event) {
+
+    if (event.target === this) {
+        closeVideoSurprise();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
